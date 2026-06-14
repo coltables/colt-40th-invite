@@ -1,0 +1,9 @@
+{
+  "name": "colt-birthday-invite",
+  "version": "1.0.0",
+  "description": "Colt V. Ables - The First Forty Years",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

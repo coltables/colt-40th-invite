@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Colt V. Ables — The First Forty Years</title>
+
+  <!-- Open Graph / Social sharing thumbnail -->
+  <meta property="og:title" content="Colt V. Ables — The First Forty Years"/>
+  <meta property="og:description" content="You are cordially invited. Monday, July 13, 2026 · The Houston Club · Houston, Texas"/>
+  <meta property="og:image" content="https://coltvables.pplx.app/assets/invite-front.jpg"/>
+  <meta property="og:image:width" content="942"/>
+  <meta property="og:image:height" content="1316"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://coltvables.pplx.app"/>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Colt V. Ables — The First Forty Years"/>
+  <meta name="twitter:description" content="You are cordially invited. Monday, July 13, 2026 · The Houston Club · Houston, Texas"/>
+  <meta name="twitter:image" content="https://coltvables.pplx.app/assets/invite-front.jpg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- STAGE: envelope animation lives here -->
+  <div class="stage" id="stage">
+
+    <!-- LAYER 1: Envelope -->
+    <div class="env-rig" id="envRig">
+      <img class="env-open-img" id="envOpenImg"
+           src="./assets/env-open.png" alt="" draggable="false" aria-hidden="true"/>
+      <div class="env-body-clip" id="envBodyClip">
+        <img src="./assets/env-closed.png" alt="Invitation envelope" draggable="false"/>
+      </div>
+      <div class="env-flap-clip" id="envFlapClip">
+        <img src="./assets/env-closed.png" alt="" draggable="false" aria-hidden="true"/>
+      </div>
+      <div class="env-card-rig" id="envCardRig">
+        <img src="./assets/invite-front.png" alt="Invitation" draggable="false" id="inviteCard"/>
+      </div>
+      <button class="wax-btn" id="waxBtn" aria-label="Click the wax seal to open your invitation"></button>
+    </div>
+
+    <!-- LAYER 2: Gatefold -->
+    <div class="gate-rig hidden" id="gateRig">
+      <img class="gate-interior" src="./assets/invite-open.png" alt="Invitation interior" draggable="false"/>
+      <div class="gate-door gate-left" id="doorLeft">
+        <img src="./assets/invite-front.png" alt="" draggable="false" aria-hidden="true"/>
+      </div>
+      <div class="gate-door gate-right" id="doorRight">
+        <img src="./assets/invite-front.png" alt="" draggable="false" aria-hidden="true"/>
+      </div>
+    </div>
+
+    <!-- Hint label -->
+    <p class="hint" id="hint">Click the Seal to Open</p>
+
+  </div><!-- /stage -->
+
+  <!-- RSVP: outside stage, shown only after animation completes -->
+  <div class="rsvp-rig" id="rsvpRig">
+    <div class="rsvp-card">
+      <div class="rsvp-header" id="rsvpHeader">
+        <img class="rsvp-mono-img" src="./assets/ca-mono.png" alt="CA" aria-hidden="true"/>
+        <h2 class="rsvp-title">Kindly Reply</h2>
+        <p class="rsvp-sub">
+          <span class="rsvp-sub-line">Monday, July 13, 2026</span>
+          <span class="rsvp-sub-line">The Houston Club</span>
+        </p>
+      </div>
+
+      <form id="rsvpForm" class="rsvp-form" novalidate>
+        <div class="rf">
+          <label for="rn">Full Name</label>
+          <input type="text" id="rn" name="name" placeholder="Your Name"/>
+        </div>
+        <div class="rf">
+          <label for="re">Email Address</label>
+          <input type="email" id="re" name="email" placeholder="your@email.com"/>
+        </div>
+        <div class="rf">
+          <label>Attendance</label>
+          <div class="rsvp-radios">
+            <label><input type="radio" name="att" value="yes"/> Joyfully Accepts</label>
+            <label><input type="radio" name="att" value="no"/> Regretfully Declines</label>
+          </div>
+        </div>
+
+        <div class="rf menu-section">
+          <label class="menu-course">First Course &mdash; Select One</label>
+          <div class="menu-choices">
+            <label class="menu-item">
+              <input type="radio" name="starter" value="soup"/>
+              <span class="menu-name">Spicy Sweet Potato Soup</span>
+              <span class="menu-desc">jack cheese crouton</span>
+            </label>
+            <label class="menu-item">
+              <input type="radio" name="starter" value="salad"/>
+              <span class="menu-name">Center Field Salad</span>
+              <span class="menu-desc">mixed greens, dried cranberries, candied pecans, feta, balsamic vinaigrette</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="rf menu-section">
+          <label class="menu-course">Entree &mdash; Select One</label>
+          <div class="menu-choices">
+            <label class="menu-item">
+              <input type="radio" name="entree" value="beef"/>
+              <span class="menu-name">Grilled Beef Tenderloin</span>
+              <span class="menu-desc">7oz filet mignon, roasted garlic whipped potatoes, asparagus, forest mushroom sauce</span>
+            </label>
+            <label class="menu-item">
+              <input type="radio" name="entree" value="fish"/>
+              <span class="menu-name">Blackened Red Fish</span>
+              <span class="menu-desc">jalapeno grits, sauted verts, crab crawfish Etouffee</span>
+            </label>
+            <label class="menu-item">
+              <input type="radio" name="entree" value="chicken"/>
+              <span class="menu-name">Roast Breast of Chicken</span>
+              <span class="menu-desc">goat cheese, basil, truffle vinaigrette, truffle risotto</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="rsvp-btn">Send Reply</button>
+      </form>
+
+      <div class="rsvp-success hidden" id="rsvpOk">
+        <img class="ok-mono-img" src="./assets/ca-mono.png" alt="CA monogram"/>
+        <p class="ok-title">Your Reply Has Been Received</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
